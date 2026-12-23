@@ -1,0 +1,24 @@
+How to build "Stealthy Games.exe" yourself
+==========================================
+
+You need nothing but Windows 10 or 11. The compiler is already part of Windows.
+
+1. On the code page press the green "Code" button, then "Download ZIP". Unpack the ZIP.
+2. Open the unpacked folder. Click in the address bar at the top, type  cmd  and press Enter.
+3. Copy this line, paste it in the black window and press Enter:
+
+%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /platform:anycpu /optimize+ /out:"My Stealthy Games.exe" /win32icon:StealthyGames.ico /win32manifest:app.manifest /reference:System.dll,System.Core.dll,System.Drawing.dll,System.Windows.Forms.dll /resource:sglogo_256.png,logo256 /resource:sglogo_128.png,logo128 /resource:sglogo_72.png,logo72 /resource:sglogo_48.png,logo48 /resource:sglogo_24.png,logo24 /resource:sglogo_wide.png,logowide StealthyGames.cs Unpack.cs Files.cs
+
+What is different from the file on the website
+----------------------------------------------
+The website puts five short lines at the end of the program when you download it:
+
+  (an empty line)
+  STEALTHY-GAMES-TICKET-1
+  the website it came from
+  the address where the game runs right now
+  your own join code
+
+Your own build does not have them. It opens, says "This file has no player in it", and does nothing.
+The compiler also writes the date and a random number into every build, so two builds are never the same
+byte for byte.
